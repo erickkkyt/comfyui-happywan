@@ -1,0 +1,61 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HappyWanTextToVideo",
+      "pos": [
+        100,
+        100
+      ],
+      "size": [
+        520,
+        360
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HappyWanTextToVideo"
+      },
+      "widgets_values": [
+        "Follow a potter's hands as a lump of clay becomes a tall blue vase. Start wide, move closer to the wheel, finish on the glazed rim.",
+        "480p",
+        45,
+        "16:9",
+        true,
+        -1,
+        ""
+      ]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-happywan"
+version = "1.0.0"
+description = "HappyWan cloud video nodes for ComfyUI using BeatAPI"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = []
+[project.urls]
+Repository = "https://github.com/erickkkyt/comfyui-happywan"
+[tool.comfy]
+PublisherId = "erickkkyt"
+DisplayName = "HappyWan Cloud Video"

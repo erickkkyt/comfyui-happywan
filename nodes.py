@@ -52,7 +52,7 @@ class _VideoNode:
                 if urls:
                     options[field] = urls
         if self.mode == "edit_extend":
-            options.update(task_type=media["operation"], reference_videos=[media["source_video"]])
+            options.update(task_type=media["operation"], reference_videos=[media["source_video"].strip()])
             if media["operation"] == "edit":
                 options.pop("duration")
         client = HappyWanClient(api_key)

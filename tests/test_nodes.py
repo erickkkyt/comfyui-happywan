@@ -51,6 +51,18 @@ class NodeTest(unittest.TestCase):
                 self.assertEqual("duration" in options, mode != "edit")
                 self.assertEqual(result["result"], (URL, "job"))
 
+    @patch("happywan_nodes.nodes.HappyWanClient")
+    def test_edit_and_extend_trim_pasted_video_url(self, make_client):
+        client = make_client.return_value
+        client.submit.return_value = {"id": "job"}
+        client.wait_for_task.return_value = {"output": {"media": [{"url": URL}]}}
+        node = NODE_CLASS_MAPPINGS["HappyWanVideoEditExtend"]()
+        for operation in ("edit", "extend"):
+            with self.subTest(operation=operation):
+                node.generate("follow the dancer", "480p", 4, "adaptive", True, -1,
+                              source_video="  " + URL + "\r\n", operation=operation)
+                self.assertEqual(client.submit.call_args.kwargs["reference_videos"], [URL])
+
     def test_audio_needs_visual_reference(self):
         with self.assertRaises(ValueError):
             build_payload("test", reference_audios=[URL])
